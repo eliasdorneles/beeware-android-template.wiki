@@ -30,7 +30,7 @@ $ python setup.py android --start
 ```
   You should see this on your phone:
 
-![Hello World Screenshot](https://lh6.googleusercontent.com/bIQhbw3UEXGJEtoPre7GOkYqyHgl6kEz7P-5MFI_VF-ECrYFkEpHS6UrqTmTkx0Mb7fCw2RevIVLwA=w1313-h678)
+![Hello World Screenshot](https://i.imgur.com/6SuvKCR.png)
 
 ## Now we'll understand the code
 
