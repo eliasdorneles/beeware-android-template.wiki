@@ -3,7 +3,7 @@
   Before we start creating amazing apps with Python, we'll need some things installed:
   * Python3.4 or Python3.5
   * Java 7 or Java 8 JDK, [download here](http://www.oracle.com/technetwork/java/javase/downloads/jdk9-downloads-3848520.html)
-  * Android SDK (with an emulator configured or with your android phone in developer mode)
+  * Android SDK (with an emulator configured or with your android phone in developer mode) [download here](https://developer.android.com/studio/index.html?hl=pt-br)
 
   Create your virtualenv and activate it
 ```
