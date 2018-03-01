@@ -1,17 +1,6 @@
 # Making Requests in android app
 
-First of all, you'll need to clone the repository https://github.com/jvmaia/volley, and enter the repository, in the repository folder you'll generate the volley's jar with the command `./gradlew build` this will take a few minutes.
-
-```bash
-git clone https://github.com/jvmaia/volley
-cd volley
-./gradlew build
-```
-The jar file generated will be in the directory `build/intermediates/bundles/release`, named as `classes.jar`.
-
 ### The app
-
-Now we are ready to create the app, generate it with the cookiecutter as in the Hello World tutorial and enter the folder, you'll see the folder libs/ it exists for you put any android lib in, so copy the jar file generated and paste in that folder, I prefer you rename the file from `classes.jar` to `volley.jar`, just for organization.
 
 We start importing what will be used from the volley lib, add this imports:
   * `from com.android.volley import Request`, used for select the method of request
@@ -82,8 +71,9 @@ And the method self.listener_error will say to our application what to do when r
 def listener_error(self, error):
   self.response_text.setText('Request failed, error: ' + error.getMessage())
 ```
+Now run `python setup.py android`, we need to do a two more things before run test the app.
 
-Now run `python setup.py android` we have a one more thing to do before test the app. That command generated a folder called android with our application, open the file android/AndroidManifest.xml, you'll see something like this:
+* First thing: the last command generated a folder called android with our application, open the file android/AndroidManifest.xml, you'll look something like this:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -114,6 +104,16 @@ Our application doesn't have the permission to make requests, add this line afte
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-Our app is ready, run it with: `python setup.py android --start` without replace the directory named 'android'. You'll see something like this:
+* Second thing: open the build.gradle, in the depencies section (line ~62), add this lines:
+```xml
+repositories {
+        jcenter()
+    }
+    ...
+    compile 'com.android.volley:volley:1.1.0'
+```
+These lines will provide the volley lib to your app.
+
+Now our app is ready, run it with: `python setup.py android --start` without replace the directory named 'android'. You'll see something like this:
 
 ![Requests App Screenshot](https://i.imgur.com/tyVDjBm.png)
